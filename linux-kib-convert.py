@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Convert decimal disk capacity to binary Linux storage units"""
+import argparse
+from decimal import Decimal
+units = {'B':1}
+for i,letter in enumerate('KMGTPE',1):
+    units[letter+'B'] = 1000**i
+    units[letter+'iB'] = 1024**i
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument('value',type=Decimal)
+p.add_argument('unit',choices=units)
+p.add_argument('target',choices=units,nargs='?',default='GiB')
+a = p.parse_args()
+if not a.value.is_finite() or a.value<0:
+    p.error('Use a finite nonnegative size')
+print(f'{a.value*units[a.unit]/units[a.target]:.6f} {a.target}')
