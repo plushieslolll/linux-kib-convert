@@ -2,7 +2,7 @@
 """Convert decimal disk capacity to binary Linux storage units"""
 import argparse
 from decimal import Decimal
-units = {'B':1}
+units = {'B': 1, 'kB': 1000}
 for i,letter in enumerate('KMGTPE',1):
     units[letter+'B'] = 1000**i
     units[letter+'iB'] = 1024**i

@@ -19,3 +19,7 @@ python3 linux-kib-convert.py 500 GB
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
+
+## Input notes
+
+Both kB and KB mean 1000 bytes. KiB continues to mean 1024 bytes.
