@@ -19,6 +19,17 @@ class Cases(unittest.TestCase):
         self.check(['1', 'kB', 'B'], '', '1000.000000 B')
         self.check(['1', 'KiB', 'kB'], '', '1.024000 kB')
 
+    def test_input_boundaries(self):
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *['oops', 'B']], input='',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertTrue(result.stderr.strip())
+        self.assertEqual(result.stdout.strip(), '')
+        self.check(['1.5', 'MiB', 'KiB'], '', '1536.000000 KiB')
+
     def test_examples(self):
         self.check(['1024', 'B', 'KiB'], '', '1.000000 KiB')
         self.check(['1', 'TB', 'GB'], '', '1000.000000 GB')

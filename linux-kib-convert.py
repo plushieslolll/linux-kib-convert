@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
 """Convert decimal disk capacity to binary Linux storage units"""
 import argparse
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+
+
+def parse_size(text):
+    try:
+        return Decimal(text)
+    except InvalidOperation:
+        raise argparse.ArgumentTypeError('Expected a decimal size') from None
+
+
 units = {'B': 1, 'kB': 1000}
 for i,letter in enumerate('KMGTPE',1):
     units[letter+'B'] = 1000**i
     units[letter+'iB'] = 1024**i
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument('value',type=Decimal)
+p.add_argument('value',type=parse_size)
 p.add_argument('unit',choices=units)
 p.add_argument('target',choices=units,nargs='?',default='GiB')
 a = p.parse_args()
