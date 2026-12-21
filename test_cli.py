@@ -1,3 +1,4 @@
+import json
 import pathlib
 import subprocess
 import sys
@@ -29,6 +30,17 @@ class Cases(unittest.TestCase):
         self.assertTrue(result.stderr.strip())
         self.assertEqual(result.stdout.strip(), '')
         self.check(['1.5', 'MiB', 'KiB'], '', '1536.000000 KiB')
+
+    def test_json_lines(self):
+        args = ['--jsonl', '1536', 'B', 'KiB']
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *args], input='',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = [json.loads(line) for line in result.stdout.splitlines()]
+        expected = [{'value': '1.5', 'unit': 'KiB'}]
+        self.assertEqual(rows, expected)
 
     def test_examples(self):
         self.check(['1024', 'B', 'KiB'], '', '1.000000 KiB')
